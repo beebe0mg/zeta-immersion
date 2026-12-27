@@ -30,7 +30,7 @@
 }
 #za-panel * { box-sizing: border-box; }
 
-#za-panel .za-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--za-head); }
+#za-panel .za-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--za-head); cursor: pointer; }
 #za-panel .za-brand { display: flex; align-items: center; gap: 8px; font-weight: 600; }
 #za-panel .za-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--za-sub); transition: background .2s, box-shadow .2s; }
 #za-panel .za-collapse { background: transparent; border: 0; color: var(--za-sub); cursor: pointer; font-size: 14px; line-height: 1; padding: 2px 4px; }

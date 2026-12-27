@@ -28,11 +28,9 @@ function Panel() {
 
   return (
     <div id="za-panel" data-theme={light ? "light" : "dark"} className={collapsed ? "za-collapsed" : undefined}>
-      <div className="za-head">
+      <div className="za-head" title="접기/펼치기" onClick={() => patchUi({ collapsed: !collapsed })}>
         <span className="za-brand"><span className="za-dot" style={dotStyle} />제타 몰입</span>
-        <button className="za-collapse" title="접기/펼치기" onClick={() => patchUi({ collapsed: !collapsed })}>
-          {collapsed ? "▸" : "▾"}
-        </button>
+        <span className="za-collapse" aria-hidden="true">{collapsed ? "▸" : "▾"}</span>
       </div>
 
       {!collapsed && (
