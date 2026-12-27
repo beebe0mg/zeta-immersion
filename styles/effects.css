@@ -1,0 +1,19 @@
+/* 제타 몰입 — 읽기 효과 (채팅 iframe: frame.pingpong.ai 에 주입)
+   확장이 사이트 CSS를 덮어써야 하므로 !important.
+
+   제타 구조(실측): 메시지 본문 = <div class="chat ...">본문</div>.
+   - 순수 대사는 .chat 안에 '맨 텍스트'로 들어있다(<p> 없음).
+   - 마크다운이 있으면 .chat 안에 <em>(서술) 등 자식 요소가 생긴다.
+   그래서 .chat 자체를 기준으로 하고, 서술은 '이탤릭(em)'을 보고 분리한다.
+   (문단 p 를 기준으로 하면 <p> 없는 대사가 안 잡힌다 — 과거 버그 원인) */
+:root { --za-font-scale: 1; }
+
+/* 글자 크기 — 본문 전체(원래 크기 1em 기준 배율) */
+.chat { font-size: calc(1em * var(--za-font-scale)) !important; }
+
+/* 서술 흐리게 — 이탤릭(서술) 부분만. 섞인 말풍선에선 서술만 흐려지고 대사는 그대로 */
+html[data-za-narr="dim"] .chat em { opacity: 0.4 !important; }
+
+/* 대사 강조 — 본문을 굵게 하되, 서술(em)은 원래 굵기로 되돌려 '대사만' 강조되게 */
+html[data-za-emph="on"] .chat { font-weight: 700 !important; }
+html[data-za-emph="on"] .chat em { font-weight: 400 !important; }
